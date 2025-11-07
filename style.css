@@ -1,0 +1,176 @@
+:root {
+  --accent:#9ed8d2;
+  --accent-2:#bfe8f7;
+  --dark:#10202b;
+  --muted:#6b7b7f;
+}
+
+body {
+  font-family:"Mitr", sans-serif;
+  color:var(--dark);
+  background:#fff;
+}
+
+.brand {
+  position:absolute;
+  left:18px;
+  top:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  z-index:50;
+}
+.brand img {
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid rgba(255,255,255,0.9);
+}
+.brand h1 { font-size:16px; margin:0; font-weight:700; }
+.brand p { margin:0; font-size:12px; color:var(--muted); }
+
+.tours-badge{
+    position:absolute;
+    right:18px;
+    top:18px;
+    z-index:50;
+    background:rgba(255,255,255,0.85);
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:700;
+    box-shadow:0 3px 8px rgba(0,0,0,0.08);
+}
+
+.hero-carousel .carousel-item { height:650px; }
+.hero-carousel img { width:100%; height:100%; object-fit:cover; }
+
+.ticker {
+  background:rgba(255,255,255,0.95);
+  border-top:1px solid #e6e6e6;
+  border-bottom:1px solid #e6e6e6;
+  text-align:center;
+}
+.ticker p { margin:0; padding:10px 0; font-weight:600;}
+
+.section-title { text-align:center; margin:28px 0 16px; }
+.section-title h2 { font-family:"Playfair Display", serif; font-size:28px; margin:0; }
+.divider { width:90px; height:3px; background:var(--dark); margin:10px auto; }
+
+.trip-card {
+  border-radius:14px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 8px 20px rgba(16,32,43,0.06);
+}
+.trip-card img { width:100%; height:240px; object-fit:cover; }
+.trip-overlay {
+  position:absolute;
+  left:0; right:0; bottom:0;
+  transform:translateY(100%);
+  background:rgba(0,0,0,0.55);
+  color:#fff;
+  padding:18px;
+  transition:.35s;
+}
+.trip-card:hover .trip-overlay,
+.trip-card.active .trip-overlay { transform:translateY(0); }
+
+.map-wrap {
+  margin:22px 0;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #e6e6e6;
+  box-shadow:0 8px 20px rgba(16,32,43,0.04);
+}
+.map-wrap iframe { width:100%; height:420px; border:0; }
+
+footer {
+  background:var(--accent);
+  padding:36px 18px;
+}
+.avatar {
+  width:150px; height:150px;
+  border-radius:50%;
+  overflow:hidden;
+  border:6px solid rgba(255,255,255,0.85);
+}
+.avatar img { width:100%; height:100%; object-fit:cover; }
+.contact-list { padding:0; margin:0; }
+.contact-list li { list-style:none; margin-bottom:12px; font-size:16px; }
+.contact-list li i {
+  margin-right:10px;
+}
+
+/* Trip Section */
+.trip-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 1rem;
+  padding: 10px;
+}
+
+.trip-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  flex: 0 0 auto;
+  width: 250px;
+  height: 160px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.trip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* รายละเอียด overlay */
+.trip-overlay {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(1.5px);
+  background: hsla(0, 0%, 100%, 0.553);
+  color: #565656;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  padding: 15px;
+  transition: bottom 0.3s;
+}
+
+.trip-card:hover .trip-overlay {
+  bottom: 0;
+}
+
+/* ปุ่มลูกศร */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.scroll-btn.left { left: -20px; }
+.scroll-btn.right { right: -20px; }
+
+.scroll-btn:hover {
+  background: rgba(0,0,0,0.8);
+}

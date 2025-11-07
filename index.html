@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chiang Mai Local Friendly Tour</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome (icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Brand & Tours badge -->
+    <div class="brand">
+      <img src="ponyo039.jpg" alt="logo" />
+      <div>
+        <h1>CHAING MAI LOCAL</h1>
+        <p>FRIENDLY TOUR</p>
+      </div>
+    </div>
+    <div class="tours-badge">TOURS</div>
+
+    <div class="tours-badge">
+      <a href="tourpage.html" target="_blank" rel="">TOURS</a>
+    </div>
+
+    <!-- HERO CAROUSEL -->
+    <div
+      id="heroCarousel"
+      class="carousel slide hero-carousel"
+      data-bs-ride="carousel"
+      data-bs-interval="4500"
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="https://image-tc.galaxy.tf/wijpeg-sxrfid5inslt46adwg0pwpho/intanon_standard.jpg?crop=112%2C0%2C1777%2C1333"
+            class="d-block w-100"
+            alt="hero1"
+          />
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://travelxpress.co.th/wp-content/uploads/doisuthep-1024x658.jpg"
+            class="d-block w-100"
+            alt="hero2"
+          />
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/07/0b/fe/caption.jpg?w=800&h=400&s=1"
+            class="d-block w-100"
+            alt="hero3"
+          />
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://www.tripsavvy.com/thmb/2kkEQ5k6yO5P2oAjMhKAlwpFkgM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/white-temple-chiang-rai-thailand-1bdb92e67c94481589feb26a6444684e.jpg"
+            class="d-block w-100"
+            alt="hero4"
+          />
+        </div>
+      </div>
+
+      <!-- controls -->
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+      <!-- indicators -->
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="0"
+          class="active"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="2"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="3"
+        ></button>
+      </div>
+    </div>
+
+    <!-- ticker below hero -->
+    <div class="ticker">
+      <marquee behavior="" direction=""
+        ><p>
+          welcome to Chiang Mai &nbsp; welcome to Chiang Mai &nbsp; welcome to
+          Chiang Mai &nbsp; welcome to Chiang Mai &nbsp; welcome to Chiang Mai
+          &nbsp; welcome to Chiang Mai &nbsp; welcome to Chiang Mai
+        </p></marquee
+      >
+    </div>
+
+    <!-- Section title -->
+    <div class="container">
+      <div class="section-title">
+        <h2>choose your trip!</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- TRIP CARDS -->
+      <div class="row trip-row g-3">
+        <!-- card 1 -->
+        <section class="py-5 bg-light">
+          <div class="container position-relative">
+            <!-- ปุ่มลูกศร -->
+            <button class="scroll-btn left" onclick="scrollTrips(-1)">
+              &#10094;
+            </button>
+            <button class="scroll-btn right" onclick="scrollTrips(1)">
+              &#10095;
+            </button>
+
+            <!-- แถบเลื่อนการ์ด -->
+            <div class="trip-scroll" id="tripScroll">
+              <!-- การ์ดทริป 8 ใบ -->
+              <a href="Guide/Trip1.html" class="trip-card" target="_blank">
+                <img
+                  src="https://www.siamguides.com/wp-content/uploads/2022/11/elephant-painting1.jpg"
+                  alt="trip1"
+                />
+                <div class="trip-overlay">
+                  TRIP 1: <br />Animal Fun & Nature Adventure
+                </div>
+              </a>
+              <a href="Guide/Trip2.html" target="_blank" class="trip-card">
+                <img
+                  src="https://www.thainationalparks.com/img/package/2020/08/31/397017/two-chedis-w-900.jpg"
+                  alt="trip2"
+                />
+                <div class="trip-overlay">
+                  TRIP 2: <br />Doi Inthanon – Highest Peak & Jungle Walk
+                </div>
+              </a>
+              <a href="Guide/Trip3.html" target="_blank" class="trip-card">
+                <img
+                  src="https://www.mychiangmaitravel.com/wp-content/uploads/2017/07/San-Kamphaeng-Hot-Springs03.jpg"
+                  alt="trip3"
+                />
+                <div class="trip-overlay">
+                  TRIP 3: <br />
+                  San Kamphaeng Handicrafts & Nature
+                </div>
+              </a>
+              <a href="Guide/Trip4.html" target="_blank" class="trip-card">
+                <img
+                  src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/e9/14/8f/caption.jpg?w=900&h=500&s=1"
+                  alt="trip4"
+                />
+                <div class="trip-overlay">
+                  TRIP 4: <br />
+                  Maetang Nature & Sticky Waterfalls
+                </div>
+              </a>
+              <a href="Guide/Trip5.html" target="_blank" class="trip-card">
+                <img
+                  src="https://www.agoda.com/wp-content/uploads/2024/06/chiang-mai-wat-doi-suthep-featured.jpg"
+                  alt="trip5"
+                />
+                <div class="trip-overlay">
+                  TRIP 5: <br />
+                  Chiang Mai Temples & Hill Tribe Village
+                </div>
+              </a>
+              <a href="Guide/Trip6.html" target="_blank" class="trip-card">
+                <img
+                  src="https://sun-b2b.s3.us-east-2.amazonaws.com/tour/2023-07-20tour07-27-21.jpg"
+                  alt="trip6"
+                />
+                <div class="trip-overlay">
+                  TRIP 6: <br />
+                  Hidden Gems & Historic Chiang Mai
+                </div>
+              </a>
+              <a href="Guide/Trip7.html" target="_blank" class="trip-card">
+                <img
+                  src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/11/ac/a9/0b.jpg"
+                  alt="trip7"
+                />
+                <div class="trip-overlay">
+                  TRIP 7: <br />
+                  Chiang Dao – Nature & Limestone Wonders
+                </div>
+              </a>
+              <a href="Guide/Trip8.html" target="_blank" class="trip-card">
+                <img
+                  src="https://www.tripsavvy.com/thmb/2kkEQ5k6yO5P2oAjMhKAlwpFkgM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/white-temple-chiang-rai-thailand-1bdb92e67c94481589feb26a6444684e.jpg"
+                  alt="trip8"
+                />
+                <div class="trip-overlay">
+                  TRIP 8: <br />
+                  Chiang Rai Tour
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- MAP -->
+      <div class="map-wrap mt-4">
+        <iframe
+          src="https://www.google.com/maps?q=Chiang%20Mai%20Thailand&output=embed"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- CONTACT / FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-4 text-center mb-3 mb-md-0">
+            <div class="avatar mx-auto">
+              <img src="ponyo039.jpg" alt="guide" />
+            </div>
+          </div>
+          <div class="col-md-8">
+            <h3>Guide Neung</h3>
+            <p>Chaing Mai - Chaing Rai - Thailand</p>
+            <ul class="contact-list">
+              <li><i class="fa fa-phone"></i> +66 61 939 4324</li>
+              <li>
+                <i class="fa fa-map-marker-alt"></i> Chaing Mai - Chaing Rai -
+                Thailand
+              </li>
+              <li>
+                <i class="fa fa-comment-dots"></i>
+                <a href="https://line.me/R/ti/p/@yourlineid" target="_blank"
+                  >Line ID: 66 61 939 4924</a
+                >
+              </li>
+              <li>
+                <i class="fa fa-money-bill-wave"></i> Bank Transfer or Cash
+              </li>
+              <li>
+                <i class="fa fa-facebook"></i>
+                <a href="https://facebook.com/" target="_blank">Neung Ananya</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+  </body>
+</html>

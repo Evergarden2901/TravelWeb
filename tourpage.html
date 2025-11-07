@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Our Tours</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --accent: #174b8a;
+        --accent-bg: rgba(23, 75, 138, 0.95);
+        --card-radius: 18px;
+        --card-height: 420px; /* ใหญ่ขึ้น */
+        --shadow: 0 6px 20px rgba(20, 20, 20, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        background: #fff;
+        color: #111;
+        padding: 36px;
+      }
+      h1 {
+        font-size: 48px;
+        margin-bottom: 24px;
+      }
+      .tours-header {
+        display: flex;
+        gap: 20px; /* ระยะห่างระหว่าง h1 กับ search */
+        justify-content: space-between;
+        flex-wrap: wrap; /* ถ้าเล็กเกินไปจะเลื่อนบรรทัดลง */
+      }
+      /* search */
+      .search-wrap {
+        max-width: 900px;
+        margin-bottom: 36px;
+        flex: 1;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 18px 22px;
+        border-radius: 40px;
+        border: 3px solid #dfeaf6;
+        font-size: 16px;
+        outline: none;
+      }
+      .search-wrap input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 6px 18px rgba(23, 75, 138, 0.1);
+      }
+
+      /* grid 3 คอลัมน์ */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+        gap: 28px;
+      }
+
+      /* card */
+      .card {
+        position: relative;
+        height: var(--card-height);
+        border-radius: var(--card-radius);
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        text-decoration: none;
+        color: white;
+        transition: transform 0.25s, box-shadow 0.25s;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+      }
+
+      /* blue band ที่เลื่อนขึ้นเกือบสุดการ์ด */
+      .blue-band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 88%;
+        background: var(--accent-bg);
+        padding: 24px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        transform: translateY(70%); /* ซ่อนส่วนใหญ่ */
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+      }
+      .card:hover .blue-band {
+        transform: translateY(0);
+      } /* เลื่อนขึ้นเกือบเต็ม */
+
+      /* เนื้อหาในแถบ */
+      .trip-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .trip-sub {
+        font-size: 14px;
+        opacity: 0.95;
+        margin-bottom: 12px;
+      }
+      .extra {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      /* ราคา: แสดงในแถบเดียวกัน */
+      .price-badge {
+        align-self: flex-end;
+        background: #ffd54f;
+        color: #222;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: auto;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/index.html" class="btn-back position-absolute top-0 start-0 m-3"
+      ><i class="bi bi-arrow-left"></i
+    ></a>
+    <div class="tours-header">
+      <h1>OUR TOURS...</h1>
+      <div class="search-wrap">
+        <input
+          id="search"
+          type="search"
+          placeholder="Where would you like to go?"
+        />
+      </div>
+    </div>
+    <section class="grid" id="cardsGrid"></section>
+
+    <script>
+      const trips = [
+        {
+          id: 1,
+          title: "Trip 1",
+          name: "<b><i>Animal Fun & Nature Adventure</b></i>",
+          short:
+            "🐘 Get close to animals, waterfalls, zipline and mountaintop views!",
+          details:
+            "1. Karen Long Neck Village   2. Bai Orchid & Butterfly Farm 🦋  <br> 3. Insect Zoo 🐛   4. Monkey Show 🐒 <br>    5. Maesa Elephant Camp 🐘    6. Tiger Kingdom 🐅<br>    7. Maesa Waterfall 💧    8. River Rock Café or local restaurant by waterfall (put your feet in the water!)    <br>9. Shooting Range 🎯    10. Queen Sirikit Botanical Garden – Canopy Walk + Glass House 🌿   <br> 11. Jungle Coaster Zipline Camp 🚠    12. Doi Mon Chaem 🏔️ – Ride wooden “Formula Hmong” car 🛷 <br><br>📌 You may choose the places you love. All may not be possible in 1 day. We can make 2-day plan or customize it for you.",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip1.html",
+        },
+        {
+          id: 2,
+          title: "Trip 2",
+          name: "<b><i>Doi Inthanon - Highest Peak & Jungle Walk</b></i>",
+          short:
+            "🌿 A day with mountains, pagodas, rice fields and waterfalls!",
+          details:
+            "1. Inthanon Peak – 2,565m (Highest point in Thailand) 🏔️<br>2. Ang Ka Luang Nature Trail 🌲 (🎟️ Ticket: 300 Baht) <br>3. King & Queen Twin Pagodas 👑 (🎟️ Ticket: 100 Baht)<br>4. Wachirathan Waterfall 💧<br>5. Coffee stop & rice terraces (Only during rainy season 🌾) <br>6. Soft trekking with a local guide 👣 (🎟️ Guide: 220 Baht)<br><br>Ban Mae Klang Luang Village Trekking<br> – 2–3 hour jungle walk to a hidden waterfall<br> – Coffee plantations, flower farms, mountain views",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip2.html",
+        },
+        {
+          id: 3,
+          title: "Trip 3",
+          name: "<b><i>San Kamphaeng Handicrafts & Nature</b></i>",
+          short: "🎨 Hot springs, handicrafts, caves & a charming village!",
+          details:
+            "1. Thai Silk Weaving <br>2.Umbrella Making Village 🎨<br>3. San Kamphaeng Hot Springs ♨️<br>4. Dutch Farm & Dwarf Horse 🐴<br>5. Meaon Cave 🕳️<br>6. Mae Kampong Village 🏡<br>7. Atlantis Valley A cool cafe in the middle of the forest. Sit and chill by the water at Mae Lai, Chiang Mai.",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip3.html",
+        },
+        {
+          id: 4,
+          title: "Trip 4",
+          name: "<b><i>Maetang Nature & Sticky Waterfalls</b></i>",
+          short: "🐘 Sticky waterfalls, elephant sanctuary & peaceful temples",
+          details:
+            " 1. Elephant Sanctuary – Feed, bathe, care for elephants 🐘<br>2. Dantewada Land of Angels Waterfall Park 🧚‍♀️<br>3. Bua Tong Sticky Waterfall 💙 – Walk barefoot, it’s not slippery!<br>🌈 Seven-colored spring & limestone magic<br>4. Wat Banden (Blue Temple) – Beautiful architecture 💙",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip4.html",
+        },
+        {
+          id: 5,
+          title: "Trip 5",
+          name: "<b><i>Chiang Mai Temples & Hill Tribe Village</b></i>",
+          short: "Peaceful temples, hidden waterfalls & Ping River boat rides",
+          details:
+            "  1. Doi Suthep Temple – Landmark of Chiang Mai 🌄<br>2. Wat Pha Lat – Forest temple with waterfall 🍃<br>3. Hmong Hill Tribe Village – Doi Pui ⛰️<br>4. Wat Umong – Temple in a tunnel 🕳️<br>5. Wat Sri Suphan – Silver Temple 💎<br>6. Ping River boat ride – Visit farm, herb garden & drink Thai herbal tea🌿",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip5.html",
+        },
+        {
+          id: 6,
+          title: "Trip 6",
+          name: "<b><i>Hidden Gems & Historic Chiang Mai</b></i>",
+          short: "🚤 River, temples, canyon and ancient city tour",
+          details:
+            "1. Boat trip on Ping River 🚤<br>2. Wat Phra That Doi Kham 🛕<br> 3. Grand Canyon Viewpoint or Waterpark 🏞️<br>4. Royal Park Rajapruek 🌸<br>5. Wiang Kum Kam – First city of Chiang Mai, 700 years ago! 🐎 Carriage ride available",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip6.html",
+        },
+        {
+          id: 7,
+          title: "Trip 7",
+          name: "<b><i>Chiang Dao – Nature & Limestone Wonders</b></i>",
+          short: "🌲 Caves, waterfalls, giant trees & mountain views",
+          details:
+            "A natural hot spring next to a mine river where you can soak yourself in hot and cold <br><br>1. Giant Tree Alley 🌳<br>2. Chiang Dao Cave 🕳️<br>3. Sri Sangwan Waterfall 💧 – 4 limestone layers, non-slip<br>4. Chiang Dao Mountain View 🌄",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿",
+          link: "Guide/Trip7.html",
+        },
+        {
+          id: 8,
+          title: "Trip 8",
+          name: "<b><i>hiang Rai Tour</b></i>",
+          short: "🚗 6-hour drive from Chiang Mai | 12-hour full-day trip",
+          details:
+            " <b>✨ Short Trip – 3,500 Baht</b><br>1. Hot Springs or Karen Long Neck Village ♨️👧  2. White Temple 🏰<br>3. Blue Temple 💙  4. Lunch at Lalita Café 🍽️<br>5. White Buddha (Wat Huay Pla Kang) 🕊️<br><br> <b>✨ Long Trip – 4,000 Baht</b> <br>1. Hot Springs or Karen Long Neck  2. White Temple 3. Blue Temple 4. Lunch at Lalita Café  5. White Buddha (Wat Huay Pla Kang) 🕊️<br> 6. Black Museum <br>📌 <b>Overnight Option – Sleep 1 night in Chiang Rai</b><br><i>Extra options to visit:</i> 1.Red Temple  2.Golden Triangle 3.Doi Tung 4.Choui Fong Tea Plantation 5.Abonzo Yama Mitzu Sheep Farm",
+          img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70",
+          price: "3000฿/4000฿",
+          link: "Guide/Trip8.html",
+        },
+      ];
+
+      const grid = document.getElementById("cardsGrid");
+      function render(list) {
+        grid.innerHTML = "";
+        list.forEach((t) => {
+          const card = document.createElement("a");
+          card.className = "card";
+          card.href = t.link;
+          card.style.backgroundImage = `url('${t.img}')`;
+          card.innerHTML = `
+      <div class="blue-band">
+        <div class="trip-title">${t.title}</div>
+        <div class="trip-sub">${t.name}</div>
+        <div class="extra">${t.details}</div>
+        ${t.price ? `<div class="price-badge">${t.price}</div>` : ""}
+      </div>`;
+          grid.appendChild(card);
+        });
+      }
+      render(trips);
+
+      document.getElementById("search").addEventListener("input", (e) => {
+        const q = e.target.value.toLowerCase();
+        const f = trips.filter(
+          (t) =>
+            t.title.toLowerCase().includes(q) ||
+            t.name.toLowerCase().includes(q) ||
+            t.details.toLowerCase().includes(q)
+        );
+        render(f);
+      });
+    </script>
+  </body>
+</html>
